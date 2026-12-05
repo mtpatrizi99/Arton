@@ -1,6 +1,6 @@
 # Decisões e pendências
 
-- Mantido o nome de trabalho Companheiro de Arton e a paleta descrita na especificação.
+- Nome do aplicativo definido como Arton20. A paleta segue a especificação.
 - Dados no IndexedDB com Dexie e schema versão 1. A origem publicada deve permanecer estável.
 - Iniciativa coletiva usa o menor modificador disponível nos modelos das criaturas. Quando não há valor, pede resultado coletivo manual.
 - A primeira versão cobre os fluxos essenciais e não conclui todos os critérios da especificação. Ver pendências no README.

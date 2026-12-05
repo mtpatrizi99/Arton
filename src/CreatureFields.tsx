@@ -1,4 +1,4 @@
-import type { Creature } from './store';
+import { uid, type Creature } from './store';
 import { CreatureAttributes } from './CreatureAttributes';
 import { detailModifiers, sections } from './fields';
 
@@ -40,8 +40,9 @@ export function CreatureFields({ creature, change }: { creature: Creature; chang
         <label>Modificador<input type="number" value={skill.total ?? ''} onChange={e => change({ ...creature, skills: skills.map(s => s.id === skill.id ? { ...s, total: e.target.value === '' ? undefined : e.target.valueAsNumber } : s) })} /></label>
         <button type="button" onClick={() => change({ ...creature, skills: skills.filter(s => s.id !== skill.id) })}>Remover perícia</button>
       </fieldset>)}
-      <button type="button" onClick={() => change({ ...creature, skills: [...skills, { id: crypto.randomUUID(), name: '' }] })}>Adicionar perícia</button>
+      <button type="button" onClick={() => change({ ...creature, skills: [...skills, { id: uid(), name: '' }] })}>Adicionar perícia</button>
     </details>
   </>;
 }
+
 

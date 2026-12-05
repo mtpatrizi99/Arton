@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CreatureAttributes } from './CreatureAttributes';
 import { attributeNames, skillList, type Attribute, type SkillScore, type Entry } from './playerFields';
-import type { Character } from './store';
+import { uid, type Character } from './store';
 
 const sections = { attributes: 'Atributos', skills: 'Perícias', items: 'Itens', spells: 'Magias', powers: 'Habilidades de classe e poderes' };
 type Section = keyof typeof sections;
@@ -62,7 +62,7 @@ function Entries({player, change, section}: Props & {section: keyof typeof entry
       {section==='items' ? <p>Quantidade: {row.quantity??'—'} · Slots por unidade: {row.slots??'—'}</p> : <>
         {row.school && <p>Escola: {row.school}</p>}{row.description && <p className="sheet-notes">{row.description}</p>}</>}
     </article>)}
-    {change && <button type="button" onClick={()=>change({...player,[section]:[...entries,{id:crypto.randomUUID(),name:'',...(section==='items'?{quantity:1}: {})}]})}>+ Adicionar {entryLabels[section]}</button>}
+    {change && <button type="button" onClick={()=>change({...player,[section]:[...entries,{id:uid(),name:'',...(section==='items'?{quantity:1}: {})}]})}>+ Adicionar {entryLabels[section]}</button>}
   </div>;
 }
 
@@ -88,4 +88,5 @@ export function PlayerSections({player,change}:Props) {
   return <><div className="player-section-buttons">{(Object.keys(sections) as Section[]).map(key=><button key={key} type="button" onClick={()=>select(key)}>{sections[key]}</button>)}</div>
     {section && <SheetDialog player={player} change={change} section={section} close={()=>select(null)}/>}</>;
 }
+
 

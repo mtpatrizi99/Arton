@@ -1,6 +1,6 @@
-# Companheiro de Arton
+# Arton20
 
-Aplicativo independente e local para apoio a mesas de Tormenta20. Nome provisório, sem afiliação oficial. Interface em português e dados armazenados no navegador com IndexedDB.
+Aplicativo independente e local para apoio a mesas de Tormenta20. Projeto sem afiliação oficial. Interface em português e dados armazenados no navegador com IndexedDB.
 
 ## Executar
 
