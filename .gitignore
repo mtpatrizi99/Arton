@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.zip
+*.pdf
+.env*
+!.env.example
+*.tsbuildinfo
+.npm-cache/
