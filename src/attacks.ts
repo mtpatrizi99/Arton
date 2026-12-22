@@ -20,3 +20,15 @@ export function savedAttacks(values: StoredAttack[]): Attack[] {
   return values.map(readAttack).filter(a => a.name.trim() || a.damage.trim() || a.description.trim() || Object.values(a.extra ?? {}).some(v => v?.trim()));
 }
 
+
+export function battleAttacks(snapshot: StoredAttack[] | undefined, current: StoredAttack[] = []) {
+  if (!snapshot) return current;
+  const templates = current.map(readAttack);
+  return snapshot.map(readAttack).map(attack => {
+    if (attack.extra?.bonus?.trim()) return attack;
+    const matches = templates.filter(t => t.name.trim().toLowerCase() === attack.name.trim().toLowerCase());
+    const candidates = matches.length > 1 ? matches.filter(t => t.damage === attack.damage) : matches;
+    const bonus = candidates.length === 1 ? candidates[0].extra?.bonus : undefined;
+    return bonus?.trim() ? { ...attack, extra: { ...attack.extra, bonus } } : attack;
+  });
+}

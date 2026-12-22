@@ -16,10 +16,16 @@ export function AttackEditor({ values, onChange, ability = false }: {
     {attacks.map((attack, i) => <fieldset key={i}>
       <legend>{ability ? 'Habilidade' : 'Ataque'} {i + 1}</legend>
       <label>{ability ? 'Nome da habilidade' : 'Nome do ataque'}<input value={attack.name} onChange={e => update(i, 'name', e.target.value)} /></label>
+      {!ability && <label>Teste de ataque
+        <input type="text" pattern="[+−\-]?[0-9]+" title="Use um número inteiro, como +5, 0 ou -2"
+          placeholder="Ex.: +5 ou -2" value={attack.extra?.bonus ?? ''}
+          onChange={e => onChange(attacks.map((a, index) => index === i
+            ? { ...a, extra: { ...a.extra, bonus: e.target.value } } : a))} />
+      </label>}
       <label>Dano<input value={attack.damage} placeholder="Ex.: 1d6 + 2" onChange={e => update(i, 'damage', e.target.value)} /></label>
       <label>Descrição<textarea value={attack.description} onChange={e => update(i, 'description', e.target.value)} /></label>
       <details className="sheet-section"><summary>Detalhes opcionais</summary>
-        {(Object.keys(actionFields) as (keyof typeof actionFields)[]).map(key =>
+        {(Object.keys(actionFields) as (keyof typeof actionFields)[]).filter(key => ability || key !== 'bonus').map(key =>
           <label key={key}>{actionFields[key]}<input value={attack.extra?.[key] ?? ''} onChange={e => onChange(attacks.map((a,n) =>
             n === i ? { ...a, extra: { ...a.extra, [key]: e.target.value } } : a))} /></label>)}
       </details>
@@ -36,15 +42,22 @@ export function AttackEditor({ values, onChange, ability = false }: {
   </section>;
 }
 
-export function AttackList({ values }: { values: StoredAttack[] }) {
+import { DamageButton } from './DamageButton';
+
+export function AttackList({ values, rollDamage = false }: { values: StoredAttack[]; rollDamage?: boolean }) {
   return <>{values.map(readAttack).map((attack, i) => <details key={i}>
-    <summary>{attack.name || `Ataque ${i + 1}`}{attack.damage && ` · Dano: ${attack.damage}`}</summary>
+    <summary>{rollDamage
+      ? <DamageButton name={attack.name || `Ataque ${i + 1}`} damage={attack.damage} bonus={attack.extra?.bonus} />
+      : attack.name || `Ataque ${i + 1}`}{attack.extra?.bonus?.trim() && <span> · Teste de ataque: {/^[0-9]/.test(attack.extra.bonus.trim()) ? '+' : ''}{attack.extra.bonus}</span>}{attack.damage && ` · Dano: ${attack.damage}`}</summary>
     {Object.entries(actionFields).map(([key, label]) => {
+      if (key === 'bonus') return null;
       const value = attack.extra?.[key as keyof typeof actionFields];
       return value && <p key={key}><strong>{label}</strong> {value}</p>;
     })}
     {attack.description && <p className="sheet-notes">{attack.description}</p>}
   </details>)}</>;
 }
+
+
 
 

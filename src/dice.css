@@ -1,0 +1,54 @@
+button.dice-trigger {
+  position: fixed;
+  right: 16px;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  top: auto;
+  z-index: 30;
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  background: #30231c;
+  border: 2px solid #d0ac68;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #30231c55;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button.dice-trigger[data-moving=true] { cursor: grabbing; outline: 3px solid #d0ac68 }
+.dice-trigger svg,.dice-tray svg { width: 100%; fill: #831e25; stroke: #f1d595; pointer-events: none }
+.dice-trigger text,.dice-tray text { fill: white; stroke: #591015; paint-order: stroke; stroke-width: 4; font-weight: bold }
+.dice-dialog { width: min(92vw, 420px); padding: 18px; background: #fffaf1; color: #30231c; border: 2px solid #9c592d; border-radius: 14px }
+.dice-dialog::backdrop { background: #21181199 }
+.dice-dialog h2 { margin: 0 }
+.dice-dialog header button { width: 44px; font-size: 24px }
+.dice-dialog form { display: flex; gap: 8px; align-items: end }
+.dice-dialog label { min-width: 0 }
+.dice-result { text-align: center; margin-top: 16px; padding: 12px; background: #f2e8d5; border-radius: 10px }
+.dice-result strong { font-size: 1.5rem; color: #831e25 }
+.dice-result[data-critical="Falha crítica"] { background: #ffd2cf; box-shadow: inset 0 0 0 2px #bd4841 }
+.dice-result[data-critical="Sucesso crítico"] { background: #ffecac; box-shadow: inset 0 0 0 2px #c49329 }
+.critical-label { display: block; margin-top: 6px }
+.dice-tray { display: flex; flex-wrap: wrap; justify-content: center; max-height: 32vh; overflow: auto; padding: 10px }
+.dice-tray svg { width: 64px; height: 64px }
+@media (prefers-reduced-motion: no-preference) {
+  .dice-tray[data-rolling=true] svg { animation: tumble-die .82s ease-out }
+  .dice-tray[data-rolling=true] svg:nth-child(even) { animation-direction: reverse }
+}
+@keyframes tumble-die {
+  0% { transform: translate(-30px,-12px) rotate(-540deg) scale(.6) }
+  50% { transform: translate(8px,6px) rotate(-150deg) scale(1.1) }
+  75% { transform: translate(0,-6px) rotate(-35deg) }
+  100% { transform: none }
+}
+button.damage-button {
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: #831e25;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}

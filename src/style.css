@@ -31,3 +31,26 @@
 .player-section-buttons{display:flex;gap:8px;flex-wrap:wrap}.player-sheet-dialog{width:min(94vw,42rem);max-height:88dvh;overflow:auto;border:1px solid #b99670;border-radius:14px;background:#fffaf1;color:#30231c;padding:16px}.player-sheet-dialog::backdrop{background:#21181199}.player-sheet-dialog h2{margin:0 0 14px}.player-sheet-dialog fieldset{min-width:0}.player-entries,.player-entries fieldset,.player-entries label,.skill-inputs,.skill-inputs label{display:grid;gap:8px}.player-entries legend{text-transform:capitalize}.player-skills summary{min-height:44px;line-height:2}.player-skills summary strong{float:right}.skill-inputs select{min-height:44px;font:inherit}.player-sheet-dialog .actions{position:sticky;bottom:0;background:#fffaf1;padding:6px}
 .skills-scroll{max-width:100%;overflow-x:auto}.skills-table{width:100%;border-spacing:3px;table-layout:fixed;font-size:.9rem}.skills-table th:first-child{width:26%;text-align:left;overflow-wrap:anywhere}.skills-table th:nth-child(4){width:16%}.skills-table td{text-align:center}.skills-table input,.skills-table select,.skills-table td span,.skills-table abbr{width:100%;min-width:0;min-height:44px;padding:2px;text-align:center;border:1px solid #ccb394;border-radius:5px;background:#fffaf1;color:#30231c;font:inherit}.skills-table td span,.skills-table abbr{display:grid;place-items:center;text-decoration:none}.skills-table input[type=number]{appearance:textfield}.skills-table input::-webkit-inner-spin-button{appearance:none}.skills-table input::placeholder{color:#655446;opacity:1}
 @media(max-width:440px){.skills-table{font-size:.75rem;border-spacing:1px}.player-sheet-dialog:has(.skills-table){padding:8px;width:98vw}}
+.portrait-preview {
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin: 12px auto;
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.portrait-preview:active { cursor: grabbing }
+.portrait-preview img { display: block; width: 100%; height: 100%; object-fit: cover }
+.portrait-editor input[type=range] { padding: 0; accent-color: #831e25 }
+.portrait-editor summary { min-height: 44px; line-height: 44px }
+.game-thumbnail { display: block }
+.game-thumbnail img { display: block }
+.player-game .play-attacks {
+  flex: 0 0 100%;
+  border: 2px solid #a5242b;
+  color: #831e25;
+  font-size: 1.1rem;
+  font-weight: bold;
+}

@@ -14,9 +14,16 @@ export const skillList: [string, Attribute][] = [
   ['Sobrevivência','sab'], ['Vontade','sab'],
 ];
 export type SkillScore = { total?: number; attribute?: Attribute; training?: number; other?: number; specialty?: string };
-export type Entry = { id: string; name: string; quantity?: number; slots?: number; school?: string; description?: string };
+export type Entry = {
+  id: string; name: string; quantity?: number; slots?: number; school?: string; description?: string;
+  attackBonus?: number; damage?: string; critical?: string; attackType?: string; range?: string;
+};
+export type PortraitFrame = { x: number; y: number; zoom: number };
 export type PlayerExtras = {
+  history?: string;
+  portraitFrame?: PortraitFrame;
   skillScores?: Record<string, SkillScore>;
+  attacks?: Entry[];
   items?: Entry[];
   spells?: Entry[];
   powers?: Entry[];

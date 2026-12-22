@@ -39,7 +39,7 @@ export function CreatureSheet({ creature, onBack, battle = false }: { battle?: b
       {!!creature.skills?.length && <section><h2>Perícias</h2><ul>{creature.skills.map(s => <li key={s.id}>{s.name} {s.total ?? '—'}</li>)}</ul></section>}
       {!!creature.abilities?.length && <section><h2>Habilidades</h2><AttackList values={creature.abilities}/></section>}
       {!!creature.attacks?.length && <section><h2>Ataques</h2>
-        <AttackList values={creature.attacks} /></section>}
+        <AttackList values={creature.attacks} rollDamage={battle} /></section>}
       {creature.notes && <section><h2>Anotações</h2><p className="sheet-notes">{creature.notes}</p></section>}
     </article>
   </main>;

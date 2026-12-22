@@ -1,4 +1,5 @@
 import { PlayerSections } from './PlayerSections';
+import { PlayerThumbnail } from './PlayerPortrait';
 import { useEffect, useRef, useState } from 'react';
 import { liveQuery } from 'dexie';
 import { db, type Character } from './store';
@@ -55,7 +56,7 @@ export function PlayerGame({ initial, back }: { initial: Character; back: () => 
     {photo && <>
       <button className="game-thumbnail" aria-label={'Ampliar retrato de ' + player.name}
         onClick={() => portraitDialog.current?.showModal()}>
-        <img src={photo} alt="" />
+        <PlayerThumbnail src={photo} frame={player.portraitFrame} />
       </button>
       <dialog ref={portraitDialog} className="game-photo-viewer" aria-label="Retrato ampliado">
         <img src={photo} alt={player.name} />
